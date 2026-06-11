@@ -8,23 +8,17 @@ This Raspberry Pi Pico-powered watering system uses a peristaltic pump to delive
 
 An OLED display and rotary encoder allow you to easily set your target milliliters per day and preferred watering times. For quick adjustments, a dedicated manual button on the PCB lets you dispense water on demand without disrupting the automated schedule. After a brief startup animation, the display shows the current time and daily volume, and you can push the encoder to cycle through the configuration menus.
 
-<img src="assets\Pasted image 20260609210717.png" width="500">
-
 ### Menu Navigation and Parameters
+<img src="assets\Pasted image 20260609210717.png" width="400">
 Navigating the system is entirely handled by the rotary encoder. Pressing the encoder button cycles forward through the available menu screens, while rotating the knob adjusts the parameter on the active screen. 
 
-#### Homescreen
-- Current time and total water amount per day 
-#### Set Water per Day
-- Total amount of dispensed water volume per day 
-#### Set Hour
-- Alters the RTC set-hour
-#### Set Minute
-- Alters the RTC set-minute 
-#### Set Water Hours
-- Alters the time when the given water per day is dispensed Note that the daily water amount will be divided by the amount of water times. Example: Water per day 100ml / Watering hours 10/16 = 50ml at 10 am and 50ml at 4 pm 
-#### Water per Minute 
-- The volume of water the pump dispenses in 60s (used for calibration) 
+
+- **Homescreen:** Current time and total water amount per day 
+- **Set Water per Day:** Total amount of dispensed water volume per day 
+- **Set Hour:** Alters the RTC set-hour
+- **Set Minute:** Alters the RTC set-minute 
+- **Set Water Hours:** Alters the time when the given water per day is dispensed Note that the daily water amount will be divided by the amount of water times. Example: Water per day 100ml / Watering hours 10/16 = 50ml at 10 am and 50ml at 4 pm 
+- **Water per Minute:** The volume of water the pump dispenses in 60s (used for calibration) 
 
 
 ## Calibration 
