@@ -35,9 +35,7 @@ The PD board is glued to the bottom of the housing and connected to the PCB with
 
 The pump must be installed in t e
 
-
-### Parts
-
+## Parts
 | Part name              | Quantity | Order number | Distibuter |
 | ---------------------- | -------- | ------------ | ---------- |
 | Pi Pico                | 1        | B09KVB8LVR   | Amazon     |
