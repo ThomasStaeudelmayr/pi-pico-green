@@ -8,7 +8,7 @@ This Raspberry Pi Pico-powered watering system uses a peristaltic pump to delive
 
 An OLED display and rotary encoder allow you to easily set your target milliliters per day and preferred watering times. For quick adjustments, a dedicated manual button on the PCB lets you dispense water on demand without disrupting the automated schedule. After a brief startup animation, the display shows the current time and daily volume, and you can push the encoder to cycle through the configuration menus.
 
-### Menu Navigation and Parameters
+## Menu Navigation and Parameters
 
 <img src="assets\Pasted image 20260609210717.png" width="400">
 
