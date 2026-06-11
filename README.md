@@ -45,10 +45,14 @@ The pump must be installed in t e
 
 | Part name              | Quantity | Order number | Distibuter |
 | ---------------------- | -------- | ------------ | ---------- |
-| Pi Pico                | 1        | RASP PI PICO | Reichelt   |
+| Pi Pico                | 1        | B09KVB8LVR   | Amazon     |
 | Peristaltic Pump       | 1        | B0F99R69CF   | Amazon     |
 | USB-C PD Trigger Board | 1        | B0DGXHN5CT   | Amazon     |
-|                        |          |              |            |
+| Rotary Encoder         | 1        | B09SG3HF9N   | Amazon     |
+| DS3231 + Batteryholder | 1        | B0FN3Z58LH   | Amazon     |
+| Push Button            | 1        | B07WPBQXJ9   | Amazon     |
+| OLED Display 0,96 inch | 1        | B0CFFK32S8   | Amazon     |
+
 
 ## Uploading the Code 
 1. upload micropython u2f file
