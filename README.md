@@ -2,8 +2,6 @@
 
 <img src="assets\DSCF5531.JPG" width="500">
 
-Automated watering system for microgreens.
-
 This Raspberry Pi Pico-powered watering system uses a peristaltic pump to deliver a precise daily volume of water to the grow area. By utilizing an onboard Real-Time Clock (RTC) instead of a moisture sensor, it completely bypasses common issues like sensor corrosion, unreliability, and frequent recalibration.
 
 An OLED display and rotary encoder allow you to easily set your target milliliters per day and preferred watering times. For quick adjustments, a dedicated manual button on the PCB lets you dispense water on demand without disrupting the automated schedule. After a brief startup animation, the display shows the current time and daily volume, and you can push the encoder to cycle through the configuration menus.
