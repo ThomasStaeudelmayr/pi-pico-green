@@ -1,4 +1,6 @@
-![[DSCF5531.jpg]]
+
+
+<img src="assets\DSCF5531.JPG" width="500">
 
 Automated watering system for microgreens.
 
@@ -6,7 +8,8 @@ This Raspberry Pi Pico-powered watering system uses a peristaltic pump to delive
 
 An OLED display and rotary encoder allow you to easily set your target milliliters per day and preferred watering times. For quick adjustments, a dedicated manual button on the PCB lets you dispense water on demand without disrupting the automated schedule. After a brief startup animation, the display shows the current time and daily volume, and you can push the encoder to cycle through the configuration menus.
 
-![[Pasted image 20260609210717.png|697]]
+<img src="assets\Pasted image 20260609210717.png" width="500">
+
 ### Menu Navigation and Parameters
 Navigating the system is entirely handled by the rotary encoder. Pressing the encoder button cycles forward through the available menu screens, while rotating the knob adjusts the parameter on the active screen. 
 
@@ -27,13 +30,13 @@ Navigating the system is entirely handled by the rotary encoder. Pressing the en
 ## Calibration 
 The amount of water the pump dispenses per minute is dependent on the supply voltage and the pump itself. To calibrate the watering system, you must go to the "Water per Minute" screen and press the manual-mode pushbutton. The pump will now run for exactly 60 seconds. After weighing the dispensed water and entering the volume via the rotary encoder, the device is calibrated.
 ### Powering the Board 
-![[DSCF5536.jpg]]
+<img src="assets\DSCF5536.JPG" width="500">
+
 The board must be powered with 12 V. A USB-PD trigger board is used. The USB-C power supply must be able to deliver 12 V. Note that some power supplies turn off the output because the current draw is too low.
 The PD board is glued to the bottom of the housing and connected to the PCB with soldered wires.
 
 ## Pump
-
-![[img01.jpg]]
+<img src="assets\img01.JPG" width="500">
 
 The pump must be installed in t e
 
