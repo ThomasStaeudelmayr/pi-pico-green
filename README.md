@@ -10,8 +10,7 @@ An OLED display and rotary encoder allow you to easily set your target millilite
 
 ### Menu Navigation and Parameters
 <img src="assets\Pasted image 20260609210717.png" width="400">
-Navigating the system is entirely handled by the rotary encoder. Pressing the encoder button cycles forward through the available menu screens, while rotating the knob adjusts the parameter on the active screen. 
-
+Navigating the system is entirely handled by the rotary encoder. Pressing the encoder button cycles forward through the available menu screens, while rotating the knob adjusts the parameter on the active screen.
 
 - **Homescreen:** Current time and total water amount per day 
 - **Set Water per Day:** Total amount of dispensed water volume per day 

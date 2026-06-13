@@ -1,4 +1,4 @@
-25230175151202598
+25231956412041885
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -101338,6 +101338,13 @@ ST7789
 0
 12
 12
+custom_footprints
+WAGO_2601-3102
+
+2601-3102 
+0
+4
+2
 pcb_logos
 ledDriver
 
