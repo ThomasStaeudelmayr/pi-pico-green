@@ -177,8 +177,12 @@ void drawCenteredString(String text, int y, int textSize, uint16_t color, uint16
 }
 
 void showStartupBitmap() {
+  uint16_t customGreen = tft.color565(127, 227, 154);
   tft.fillScreen(ST77XX_BLACK);
-  tft.drawBitmap(0, 0, startup_logo, 240, 280, ST77XX_GREEN); 
+  tft.drawBitmap(0, 0, startup_logo_plant, 240, 280, customGreen);
+  tft.drawBitmap(0, 0, startup_logo_text, 240, 280, ST77XX_GREEN);
+  uint16_t customBrown = tft.color565(139, 69, 19);
+  tft.drawBitmap(0, 0, startup_logo_soil,  240, 280, customBrown);
 }
 
 void displaySleepCount(String action) {
