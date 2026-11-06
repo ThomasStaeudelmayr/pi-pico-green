@@ -3,9 +3,9 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_ST7789.h>
 #include <RTClib.h>
-#include <LittleFS.h>
-#include <ArduinoJson.h>
+#include <EEPROM.h>
 #include "logo.h"
+
 // --- Pin-Definitionen ---
 #define TFT_CS      17
 #define TFT_DC      20
@@ -57,6 +57,12 @@ const int allWaterHours[8][4] = {
   {10, 11, 15, 18}
 };
 
+// Struktur für EEPROM-Speicherung
+struct Settings {
+  int waterPerDay;
+  int waterPerMinute;
+  int waterHoursIndex;
+};
 
 volatile long encoderCount = 0;
 long lastEncoderCount = 0;
@@ -75,9 +81,8 @@ void setup() {
 
   Serial.begin(9600);
 
-  if (!LittleFS.begin()) {
-    Serial.println("LittleFS Mount Failed");
-  }
+  // EEPROM initialisieren (512 Byte sind mehr als genug)
+  EEPROM.begin(512);
   readFlash();
 
   Wire.setSDA(I2C_SDA);
@@ -92,8 +97,6 @@ void setup() {
   tft.init(240, 280);
   tft.setRotation(2);
   tft.fillScreen(ST77XX_BLACK);
-
-  
   
   // Startbildschirm für 2 Sekunden anzeigen
   showStartupBitmap();
@@ -182,7 +185,7 @@ void showStartupBitmap() {
   tft.drawBitmap(0, 0, startup_logo_plant, 240, 280, customGreen);
   tft.drawBitmap(0, 0, startup_logo_text, 240, 280, ST77XX_GREEN);
   uint16_t customBrown = tft.color565(139, 69, 19);
-  tft.drawBitmap(0, 0, startup_logo_soil,  240, 280, customBrown);
+  tft.drawBitmap(0, 0, startup_logo_soil, 240, 280, customBrown);
 }
 
 void displaySleepCount(String action) {
@@ -277,7 +280,6 @@ void updateDynamicUI() {
   DateTime now = rtc.now();
 
   if (menuePointer == 0) {
-    // 1. Uhrzeit aktualisieren (nur wenn Sekunde sich geändert hat)
     char timeBuf[10];
     sprintf(timeBuf, "%02d:%02d:%02d", now.hour(), now.minute(), now.second());
     String currentTime = String(timeBuf);
@@ -287,14 +289,12 @@ void updateDynamicUI() {
       drawCenteredString(currentTime, 70, 3, ST77XX_WHITE, ST77XX_BLACK);
     }
 
-    // 2. Water per Day aktualisieren (nur wenn sich der Wert geändert hat)
     if (waterPerDay != lastDrawnWaterPerDay) {
       lastDrawnWaterPerDay = waterPerDay;
       String valStr = String(waterPerDay) + " ml/day";
       drawCenteredString(valStr, 130, 2, ST77XX_CYAN, ST77XX_BLACK);
     }
   } else {
-    // Menüseiten-Werte
     String valStr = "";
     String unit = "";
 
@@ -303,10 +303,10 @@ void updateDynamicUI() {
     else if (menuePointer == 3) { valStr = String(newMinute); unit = ""; }
     else if (menuePointer == 4) { 
       int count = allWaterHoursCount[waterHoursIndex];
-      for(int i=0; i<count; i++) {
+      for(int i = 0; i < count; i++) {
         valStr += String(allWaterHours[waterHoursIndex][i]) + "/";
       }
-      if(valStr.length() > 0) valStr.remove(valStr.length()-1);
+      if(valStr.length() > 0) valStr.remove(valStr.length() - 1);
       unit = ""; 
     }
     else if (menuePointer == 5) { valStr = String(waterPerMinute); unit = " ml"; }
@@ -433,30 +433,30 @@ void waterButtonTrigger() {
 }
 
 void readFlash() {
-  File file = LittleFS.open("/data.json", "r");
-  if (!file) {
+  Settings customSettings;
+  EEPROM.get(0, customSettings);
+
+  // Fallback-Werte, falls das EEPROM noch unbeschrieben / leer ist
+  if (customSettings.waterPerDay <= 0 || customSettings.waterPerDay > 5000 || 
+      customSettings.waterPerMinute <= 0 || customSettings.waterPerMinute > 1000 || 
+      customSettings.waterHoursIndex < 0 || customSettings.waterHoursIndex > 7) {
     waterPerDay = 500;
     waterPerMinute = 250;
-    waterHoursIndex = 1;
-    return;
-  }
-  JsonDocument doc;
-  DeserializationError error = deserializeJson(doc, file);
-  file.close();
-  if (!error) {
-    waterPerDay = doc["waterPerDay"] | 500;
-    waterPerMinute = doc["waterPerMinute"] | 250;
-    waterHoursIndex = doc["waterHoursIndex"] | 6;
+    waterHoursIndex = 6;
+    storeFlash();
+  } else {
+    waterPerDay = customSettings.waterPerDay;
+    waterPerMinute = customSettings.waterPerMinute;
+    waterHoursIndex = customSettings.waterHoursIndex;
   }
 }
 
 void storeFlash() {
-  File file = LittleFS.open("/data.json", "w");
-  if (!file) return;
-  JsonDocument doc;
-  doc["waterPerDay"] = waterPerDay;
-  doc["waterPerMinute"] = waterPerMinute;
-  doc["waterHoursIndex"] = waterHoursIndex;
-  serializeJson(doc, file);
-  file.close();
+  Settings customSettings;
+  customSettings.waterPerDay = waterPerDay;
+  customSettings.waterPerMinute = waterPerMinute;
+  customSettings.waterHoursIndex = waterHoursIndex;
+
+  EEPROM.put(0, customSettings);
+  EEPROM.commit();
 }

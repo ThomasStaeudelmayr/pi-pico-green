@@ -1,5 +1,37 @@
 <img src="assets\DSCF5531.JPG" width="500">
 
+
+
+### To Do's
+
+- logo anpassen (Farben)
+
+- leds verdrahten 
+
+- led funktion überlegen
+
+- water per minute testen 
+
+- testen 
+
+- button drucken/bestellen
+
+- Fotos machen 
+
+- Dokumentieren 
+
+- water per minute ist auf 250 ml begrenzt? 
+
+- water calibration testen + Zeit stoppen + abbrechen?
+
+- 3d modell anpassen (m2,5 insterts)
+
+- ev dc board erhöhen (schutz vor Wasser) + Wasserauslass (Fusion) 
+
+- abstandsbolzen montieren 
+
+
+
 This Raspberry Pi Pico-powered watering system uses a peristaltic pump to deliver a precise daily volume of water to the grow area. By utilizing an onboard Real-Time Clock (RTC) instead of a moisture sensor, it completely bypasses common issues like sensor corrosion, unreliability, and frequent recalibration.
 
 An OLED display and rotary encoder allow you to easily set your target milliliters per day and preferred watering times. For quick adjustments, a dedicated manual button on the PCB lets you dispense water on demand without disrupting the automated schedule. After a brief startup animation, the display shows the current time and daily volume, and you can push the encoder to cycle through the configuration menus.
@@ -58,5 +90,3 @@ The pump must be installed in t e
 
 1. upload micropython u2f file
 2. Copy lib folder on the pi pico
-
-
