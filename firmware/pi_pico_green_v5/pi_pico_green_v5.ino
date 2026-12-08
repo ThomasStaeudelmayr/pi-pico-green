@@ -38,6 +38,7 @@ const int           RATE_MIN           = 10;     // ml/min
 const int           RATE_MAX           = 500;    // ml/min
 const int           CAL_RUN_MIN        = 10;     // s
 const int           CAL_RUN_MAX        = 120;    // s
+const int           CAL_RUN_FIXED_SEC  = 60;     // s, calibration run is always 60 s
 const int           CAL_MEASURE_MIN    = 5;      // ml
 const int           CAL_MEASURE_MAX    = 2000;   // ml
 const int           CAL_WARN_PERCENT   = 30;     // warn if new rate differs this much
@@ -85,7 +86,7 @@ bool rtcValid = false;   // found and time is trustworthy (no lost-power flag)
 int  waterPerDay     = 500;
 int  waterPerMinute  = 100;
 int  waterHoursIndex = 6;
-int  calRunSec       = 60;
+int  calRunSec       = CAL_RUN_FIXED_SEC;
 bool calibrated      = false;
 bool settingsDirty   = false;
 
@@ -262,11 +263,15 @@ void handleEncoder() {
 //  showLine() only redraws a line when its text changed - no flicker.
 // =====================================================================
 
-const int LINE_SLOTS = 4;
+const int LINE_SLOTS = 5;
 String lineCache[LINE_SLOTS];
+
+// Home screen water drops: cache key so they only redraw when something changes
+String lastDropKey = "";
 
 void invalidateLines() {
   for (int i = 0; i < LINE_SLOTS; i++) lineCache[i] = "";
+  lastDropKey = "";
 }
 
 void drawCenteredString(const String &text, int y, int textSize, uint16_t color) {
@@ -337,7 +342,7 @@ void applyDefaults() {
   waterPerDay     = 500;
   waterPerMinute  = 100;
   waterHoursIndex = 6;
-  calRunSec       = 60;
+  calRunSec       = CAL_RUN_FIXED_SEC;
   calibrated      = false;
 }
 
@@ -404,6 +409,40 @@ const char* pageTitle() {
   }
 }
 
+// One drop per watering session of today on the home screen.
+// Blue = session hour already reached (watered), gray = still to come.
+// Sessions fire at minute 0, so hour <= current hour means done today.
+const int DROP_R       = 7;
+const int DROP_Y       = 225;   // vertical center of the drop circle
+const int DROP_SPACING = 32;
+
+void drawWaterDrop(int cx, int cy, uint16_t color) {
+  tft.fillTriangle(cx, cy - 2 * DROP_R, cx - DROP_R, cy, cx + DROP_R, cy, color);
+  tft.fillCircle(cx, cy, DROP_R, color);
+}
+
+void renderWaterDrops() {
+  DateTime now = rtc.now();
+  int count = allWaterHoursCount[waterHoursIndex];
+
+  String key;
+  for (int i = 0; i < count; i++) {
+    int h = allWaterHours[waterHoursIndex][i];
+    key += String(h);
+    key += (h <= now.hour()) ? "B" : "G";
+  }
+  if (key == lastDropKey) return;
+  lastDropKey = key;
+
+  tft.fillRect(0, DROP_Y - 2 * DROP_R - 2, 240, 4 * DROP_R + 6, ST77XX_BLACK);
+  int startX = 120 - (count - 1) * DROP_SPACING / 2;
+  for (int i = 0; i < count; i++) {
+    bool past = allWaterHours[waterHoursIndex][i] <= now.hour();
+    uint16_t color = past ? tft.color565(0, 120, 255) : tft.color565(110, 110, 110);
+    drawWaterDrop(startX + i * DROP_SPACING, DROP_Y, color);
+  }
+}
+
 void renderHome() {
   String t = rtcValid ? timeString(rtc.now()) : String("--:--:--");
   showLine(0, t, 70, 3, ST77XX_WHITE);
@@ -413,31 +452,24 @@ void renderHome() {
     showLine(2, "RTC: time not set", 175, 1, ST77XX_RED);
     showLine(3, "Open SET HOUR to fix", 190, 1, ST77XX_RED);
   } else {
-    String rateLine = "rate: " + String(waterPerMinute) + " ml/min";
-    if (!calibrated) rateLine += " (not calibrated)";
-    showLine(2, rateLine, 175, 1, ST77XX_YELLOW);
-    showLine(3, "", 190, 1, ST77XX_YELLOW);
+    renderWaterDrops();
   }
 }
 
 void renderWaterDay() {
   showLine(0, String(waterPerDay) + " ml", 80, 3, ST77XX_WHITE);
-  showLine(1, "per day, step 10 ml", 140, 1, ST77XX_YELLOW);
 }
 
 void renderSetHour() {
   showLine(0, twoDigits(newHour), 80, 3, ST77XX_WHITE);
-  showLine(1, "turn: change  push: next", 140, 1, ST77XX_YELLOW);
 }
 
 void renderSetMinute() {
   showLine(0, twoDigits(newMinute), 80, 3, ST77XX_WHITE);
-  showLine(1, "turn: change  push: next", 140, 1, ST77XX_YELLOW);
 }
 
 void renderWaterHours() {
   showLine(0, hoursText(), 80, 2, ST77XX_WHITE);
-  showLine(1, String(allWaterHoursCount[waterHoursIndex]) + " waterings per day", 130, 1, ST77XX_YELLOW);
 }
 
 String signedPercent(int oldV, int newV) {
@@ -451,28 +483,31 @@ String signedPercent(int oldV, int newV) {
 void renderCalibrate() {
   switch (calState) {
     case CAL_IDLE:
-      showLine(0, "Run: " + String(calRunSec) + " s", 60, 2, ST77XX_CYAN);
-      showLine(1, "Rate now: " + String(waterPerMinute) + " ml/min", 100, 1, ST77XX_WHITE);
-      showLine(2, "turn: run time", 125, 1, ST77XX_YELLOW);
-      showLine(3, "pump btn: start  push: exit", 145, 1, ST77XX_YELLOW);
+      showLine(0, "Press pump button to", 80, 2, ST77XX_YELLOW);
+      showLine(1, "dispense 60 s, then", 108, 2, ST77XX_YELLOW);
+      showLine(2, "measure water and", 136, 2, ST77XX_YELLOW);
+      showLine(3, "alter flow rate.", 164, 2, ST77XX_YELLOW);
+      showLine(4, "push: exit", 200, 2, ST77XX_YELLOW);
       break;
 
     case CAL_MEASURE:
       showLine(0, String(calMeasuredMl) + " ml", 70, 3, ST77XX_WHITE);
-      showLine(1, "Measured in beaker. Turn +/-5", 130, 1, ST77XX_YELLOW);
-      showLine(2, "push: confirm  pump btn: cancel", 145, 1, ST77XX_YELLOW);
+      showLine(1, "Measure with scale", 110, 2, ST77XX_YELLOW);
+      showLine(2, "turn: +/-5", 135, 2, ST77XX_YELLOW);
+      showLine(3, "push: confirm", 160, 2, ST77XX_YELLOW);
+      showLine(4, "pump btn: cancel", 185, 2, ST77XX_YELLOW);
       break;
 
     case CAL_RESULT:
       showLine(0, "New: " + String(calNewRate) + " ml/min", 60, 2, ST77XX_GREEN);
-      showLine(1, "Old: " + String(calOldRate) + " ml/min (" +
-                   signedPercent(calOldRate, calNewRate) + ")", 100, 1, ST77XX_WHITE);
+      showLine(1, "", 100, 1, ST77XX_BLACK);
       if (abs(percentChange(calOldRate, calNewRate)) > CAL_WARN_PERCENT) {
         showLine(2, "Large change: check hose/pump", 125, 1, ST77XX_RED);
       } else {
         showLine(2, "", 125, 1, ST77XX_BLACK);
       }
-      showLine(3, "push: save  pump btn: discard", 145, 1, ST77XX_YELLOW);
+      showLine(3, "push: save", 150, 2, ST77XX_YELLOW);
+      showLine(4, "pump btn: discard", 175, 2, ST77XX_YELLOW);
       break;
   }
 }
@@ -533,10 +568,7 @@ void leavePage() {
 // =====================================================================
 
 void calibrationRotate(int dir) {
-  if (calState == CAL_IDLE) {
-    calRunSec = clampInt(calRunSec + 5 * dir, CAL_RUN_MIN, CAL_RUN_MAX);
-    settingsDirty = true;
-  } else if (calState == CAL_MEASURE) {
+  if (calState == CAL_MEASURE) {
     calMeasuredMl = clampInt(calMeasuredMl + 5 * dir, CAL_MEASURE_MIN, CAL_MEASURE_MAX);
   }
 }
@@ -544,7 +576,7 @@ void calibrationRotate(int dir) {
 void calibrationRun() {
   drawScreenFrame("CALIBRATING");
 
-  unsigned long target = (unsigned long)calRunSec * 1000UL;
+  unsigned long target = CAL_RUN_FIXED_SEC * 1000UL;   // fixed 60 s run
   unsigned long elapsed = runPumpTimed(target);
 
   if (pumpAborted || elapsed < 1000UL) {
