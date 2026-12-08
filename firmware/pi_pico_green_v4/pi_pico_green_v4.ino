@@ -26,7 +26,7 @@ RTC_DS3231 rtc;
 
 // --- Variablen ---
 int waterPerDay = 500;
-int waterPerMinute = 250;
+int waterPerMinute = 100;
 int menuePointer = 0;
 int newHour = 11;
 int newMinute = 12;
@@ -402,9 +402,9 @@ void waterMinuteCalibration() {
   drawCenteredString("CALIBRATION", 20, 2, ST77XX_YELLOW, ST77XX_BLACK);
 
   int seconds = 0;
-  while (seconds < 59) {
+  while (seconds < 60) {
     tft.fillRect(0, 70, 240, 40, ST77XX_BLACK);
-    drawCenteredString(String(59 - seconds) + " s", 70, 3, ST77XX_WHITE, ST77XX_BLACK);
+    drawCenteredString(String(60 - seconds) + " s", 70, 3, ST77XX_WHITE, ST77XX_BLACK);
 
     delay(1000);
     seconds++;
@@ -444,7 +444,7 @@ void readFlash() {
       customSettings.waterPerMinute <= 0 || customSettings.waterPerMinute > 1000 || 
       customSettings.waterHoursIndex < 0 || customSettings.waterHoursIndex > 7) {
     waterPerDay = 500;
-    waterPerMinute = 250;
+    waterPerMinute = 100;
     waterHoursIndex = 6;
     storeFlash();
   } else {
