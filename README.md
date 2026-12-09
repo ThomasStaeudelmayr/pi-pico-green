@@ -42,25 +42,25 @@ The pump is a peristaltic pump. Its flow rate depends on the supply voltage and 
 
 ## Parts list
 
-| Part                                  | Qty | Order no.     | Distributor |
-| ------------------------------------- | --- | ------------- | ----------- |
-| Raspberry Pi Pico                     | 1   | B09KVB8LVR    | Amazon      |
-| Peristaltic pump                      | 1   | B0F99R69CF    | Amazon      |
-| USB-C PD trigger board (12 V)         | 1   | B0DGXHN5CT    | Amazon      |
-| DS3231 RTC module with battery holder | 1   | B0FN3Z58LH    | Amazon      |
-| ST7789 display, 240 × 280             | 1   | B0D5Y6MTY7    | Amazon      |
-| Rotary encoder with push button       | 1   |               |             |
-| Push button (manual water)            | 1   |               |             |
-| MOSFET AO3400A                        | 1   |               |             |
-| Schottky diode S1M                    | 1   |               |             |
-| Dual diode BAS40-04                   | 1   |               |             |
-| LDO 3.3 V (LD1117S33)                 | 1   | 511-LD1117S33 | Mouser      |
-| PCB terminal block WAGO 2601-3102     | 2   | 2601-3102     | Reichelt    |
-| 2.54 mm pin socket                    | 2   |               |             |
-| Resistor 10 kΩ, 0805                  | 5   |               |             |
-| Resistor 4.7 kΩ, 0805                 | 2   |               |             |
-| Resistor 1 kΩ, 0805                   | 2   |               |             |
-| Capacitor 100 nF, 0805                | 3   |               |             |
+| Part                                  | Qty | Order no.        | Distributor |
+| ------------------------------------- | --- | ---------------- | ----------- |
+| Raspberry Pi Pico                     | 1   | B09KVB8LVR       | Amazon      |
+| Peristaltic pump                      | 1   | B0F99R69CF       | Amazon      |
+| USB-C PD trigger board (12 V)         | 1   | B0DGXHN5CT       | Amazon      |
+| DS3231 RTC module with battery holder | 1   | B0FN3Z58LH       | Amazon      |
+| ST7789 display, 240 × 280             | 1   | B0D5Y6MTY7       | Amazon      |
+| Rotary encoder with push button       | 1   | 737-7767         | RS          |
+| Push button TL1100F260Q               | 1   | EG5992-ND        | Digikey     |
+| MOSFET AO3400A                        | 1   | AO3400A          | Reichelt    |
+| Schottky diode S1M                    | 1   | S1M              | Reichelt    |
+| Dual diode BAS40-04                   | 1   | BAS40-04-7-F     | Reichelt    |
+| LDO 3.3 V (LD1117S33)                 | 1   | 511-LD1117S33    | Mouser      |
+| PCB terminal block WAGO 2601-3102     | 2   | 2601-3102        | Reichelt    |
+| 2.54 mm pin socket                    | 2   | BKL 10120832     | Reichelt    |
+| Resistor 10 kΩ, 0805                  | 5   | SPR-0805 10,0K   | Reichelt    |
+| Resistor 4.7 kΩ, 0805                 | 2   | SPR-0805 4,70K   | Reichelt    |
+| Resistor 1 kΩ, 0805                   | 2   | SPR-0805 1,00K   | Reichelt    |
+| Capacitor 100 nF, 0805                | 3   | WAL 0805B104K500 | Reichelt    |
 
 ---
 
