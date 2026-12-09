@@ -50,7 +50,7 @@ The pump is a peristaltic pump. Its flow rate depends on the supply voltage and 
 | DS3231 RTC module with battery holder | 1   | B0FN3Z58LH       | Amazon      |
 | ST7789 display, 240 × 280             | 1   | B0D5Y6MTY7       | Amazon      |
 | Rotary encoder with push button       | 1   | 737-7767         | RS          |
-| Push button TL1100F260Q               | 1   | EG5992-ND        | Digikey     |
+| Push button TL1100F260Q               | 1   | OMR B3F-4055     | Digikey     |
 | MOSFET AO3400A                        | 1   | AO3400A          | Reichelt    |
 | Schottky diode S1M                    | 1   | S1M              | Reichelt    |
 | Dual diode BAS40-04                   | 1   | BAS40-04-7-F     | Reichelt    |
@@ -68,11 +68,13 @@ The pump is a peristaltic pump. Its flow rate depends on the supply voltage and 
 
 <img src="assets/img_006.JPG" width="500">
 
-Desolder the RTC module and its battery holder from the breakout board. Mount the battery holder for a CR2032 coin cell.
+Desolder the RTC module and its battery holder from the breakout board and 
+
+solder them onto the pico-green board.
 
 <img src="assets/img_005.JPG" width="500">
 
-The display must not touch the pins of the lower socket. Apply thick double-sided tape under the display to keep the clearance.
+The display must not touch the pins of the pi-pico socket. Apply thick double-sided tape or equivalent under the display to keep the clearance.
 
 <img src="assets/img_001.JPG" width="500">
 
@@ -84,11 +86,11 @@ The housing has a narrow inlet for the USB-C cable.
 
 <img src="assets/img_004.JPG" width="500">
 
-Mount the pump with 12 mm M2.5 screws. Clip the wires into the terminal connectors.
+Mount the pump with 12 mm M2.5 screws. Clip the wires into the terminal connectors according to the silk screen text.
 
 <img src="assets/img_007.JPG" width="500">
 
-Fit the top cover onto the PCB, screw it to the housing, then clip on the encoder knob and the push-button hood.
+Fit the top cover onto the PCB, screw it to the housing, then clip on the encoder knob and the push-button cap.
 
 ---
 
@@ -98,7 +100,7 @@ The board is powered via the USB-PD trigger board. The USB-PD board must be set 
 
 Some power supplies shut off when the current draw is too low. The pump draws enough current while running, but a very small load can still trigger this behavior.
 
-I ored a 6V Pump so therefore I set the USB-PD Board to 5V but I recomend a 12V pump (not tested). 
+I ordered a 6V Pump so therefore I have set my USB-PD Board to 5V but I recommend a 12V pump.
 
 ---
 
@@ -151,8 +153,8 @@ The rotary encoder controls the system. Pressing the encoder button moves to the
 | -------------------- | ----------------------------- | ----------------------------------------------------------- |
 | **Home**             | Current time and daily volume | –                                                           |
 | **Water per Day**    | Total daily volume (ml)       | Change in 10 ml steps                                       |
-| **Set Hour**         | RTC hour                      | Change the hour                                             |
-| **Set Minute**       | RTC minute                    | Change the minute                                           |
+| **Set Hour**         | RTC hour                      | Change the RTC hour                                         |
+| **Set Minute**       | RTC minute                    | Change the RTC minute                                       |
 | **Set Water Hours**  | Watering times                | Choose one of eight schedules                               |
 | **Water per Minute** | Pump rate (ml/min)            | Change in 10 ml steps; press the manual button to calibrate |
 
@@ -175,7 +177,7 @@ The daily volume is split evenly across the sessions of the chosen schedule. Wat
 
 ### Manual watering
 
-Hold the dedicated button on the top of the device to dispense water. Water flows only while the button is held.
+Hold the dedicated watering button on the top of the device to dispense water. Water flows only while the button is held.
 
 ### Navigation timeouts
 
@@ -194,7 +196,5 @@ The pump rate depends on the supply voltage and the tubing, so calibrate it once
 2. Place a measuring container under the tubing.
 3. Press the **manual water button**. The pump runs for **60 seconds** and the display counts down.
 4. Measure the volume that was dispensed, in ml.
-5. Turn the knob to set the rate to the measured volume. The run lasts exactly 60 seconds, so the volume in ml equals the rate in ml/min. The knob steps in 10 ml, so round to the nearest 10 ml. For example, 118 ml measured → set 120 ml/min.
+5. Turn the knob to set the rate to the measured volume. The run lasts exactly 60 seconds, so the volume in ml equals the rate in ml/min. 
 6. Press the encoder button to leave the screen. The rate is saved.
-
-Repeat the calibration if the tubing, the pump or the supply voltage changes.
