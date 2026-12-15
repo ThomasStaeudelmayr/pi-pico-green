@@ -513,7 +513,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "pi_pico_green_V2.kicad_pro",
+    "filename": "pi_pico_green_V3.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -668,18 +668,18 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "pi_pico_green_V2.kicad_sch",
-        "name": "pi_pico_green_V2",
+        "filename": "pi_pico_green_V3.kicad_sch",
+        "name": "pi_pico_green_V3",
         "uuid": "07efb996-db63-4d34-9410-7b53163e1dd7"
       }
     ],
-    "used_designators": "#PWR41",
+    "used_designators": "",
     "variants": []
   },
   "sheets": [
     [
       "07efb996-db63-4d34-9410-7b53163e1dd7",
-      "pi_pico_green_V2"
+      "pi_pico_green_V3"
     ]
   ],
   "text_variables": {},
