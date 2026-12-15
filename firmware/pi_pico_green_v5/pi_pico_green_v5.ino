@@ -3,7 +3,7 @@
 //  v5: safe pump handling, validated settings, guided calibration
 //
 //  Requires: earlephilhower RP2040 core, Adafruit GFX, Adafruit ST7789,
-//            RTClib (DS3231). logo.h from v4 is unchanged.
+//            RTClib (DS3231). 
 // =====================================================================
 
 #include <SPI.h>

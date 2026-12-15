@@ -20,19 +20,19 @@ Instead of a moisture sensor, the system uses a DS3231 real-time clock (RTC) to 
 
 ### Pinout (Raspberry Pi Pico)
 
-| Function       | GPIO | Notes                                      |
-| -------------- | ---- | ------------------------------------------ |
-| TFT CS         | 17   | ST7789 chip select                         |
-| TFT DC         | 20   | Data / command                             |
-| TFT RST        | 16   | Reset                                      |
-| TFT backlight  | 22   | HIGH = on                                  |
-| Pump enable    | 2    | Switches the pump driver (see Parts)       |
-| Manual button  | 21   | Active LOW, internal pull-up               |
-| Encoder DT     | 6    | Internal pull-up                           |
-| Encoder CLK    | 14   | Internal pull-up, interrupt on rising edge |
-| Encoder button | 10   | Active LOW, internal pull-up               |
-| I²C SDA (RTC)  | 12   | DS3231                                     |
-| I²C SCL (RTC)  | 13   | DS3231                                     |
+| Function       | GPIO |
+| -------------- | ---- |
+| TFT CS         | 17   |
+| TFT DC         | 20   |
+| TFT RST        | 16   |
+| TFT backlight  | 22   |
+| Pump enable    | 2    |
+| Manual button  | 21   |
+| Encoder DT     | 6    |
+| Encoder CLK    | 14   |
+| Encoder button | 10   |
+| I²C SDA (RTC)  | 12   |
+| I²C SCL (RTC)  | 13   |
 
 ### Pump
 
@@ -61,6 +61,7 @@ The pump is a peristaltic pump. Its flow rate depends on the supply voltage and 
 | Resistor 4.7 kΩ, 0805                 | 2   | SPR-0805 4,70K   | Reichelt    |
 | Resistor 1 kΩ, 0805                   | 2   | SPR-0805 1,00K   | Reichelt    |
 | Capacitor 100 nF, 0805                | 3   | WAL 0805B104K500 | Reichelt    |
+| Capacitor 100 µF 25V                  | 4   | 710-865090445008 | Mouser      |
 
 ---
 
@@ -78,7 +79,7 @@ The display must not touch the pins of the pi-pico socket. Apply thick double-si
 
 <img src="assets/img_001.JPG" width="500">
 
-Glue the USB-C PD trigger board to the bottom of the housing and connect it to the PCB with soldered wires.
+Glue the USB-C PD trigger board to the bottom of the housing.
 
 <img src="assets/img_002.JPG" width="500">
 
@@ -96,11 +97,9 @@ Fit the top cover onto the PCB, screw it to the housing, then clip on the encode
 
 ## Powering the board
 
-The board is powered via the USB-PD trigger board. The USB-PD board must be set to the pump voltage. Use a USB-C power supply that can deliver the required voltage.
+The pi-pico-green board is powered by the USB-PD trigger board. The USB-PD board must be set to the pump voltage. Ensure you use a USB-C power supply that can deliver the required voltage and will not shut off when the current draw is low (i.e. when the pump is not active).
 
-Some power supplies shut off when the current draw is too low. The pump draws enough current while running, but a very small load can still trigger this behavior.
-
-I ordered a 6V Pump so therefore I have set my USB-PD Board to 5V but I recommend a 12V pump.
+Unfortunately, I ordered a 6V pump, so I have set my USB-PD board to 5V, but I recommend using a 12V pump.
 
 ---
 
@@ -138,10 +137,6 @@ If the upload does not start, put the Pico in bootloader mode manually:
 1. Hold the **BOOTSEL** button while plugging in the USB cable.
 2. A drive named `RPI-RP2` appears.
 3. Copy the `.uf2` file from the sketch's build folder onto that drive. The Pico restarts automatically.
-
-### Serial output
-
-The firmware writes to the USB serial port at **9600 baud**. The only message is `Couldn't find RTC!` when the DS3231 is not detected.
 
 ---
 
@@ -198,3 +193,11 @@ The pump rate depends on the supply voltage and the tubing, so calibrate it once
 4. Measure the volume that was dispensed, in ml.
 5. Turn the knob to set the rate to the measured volume. The run lasts exactly 60 seconds, so the volume in ml equals the rate in ml/min. 
 6. Press the encoder button to leave the screen. The rate is saved.
+
+
+
+---
+
+## Hardware Changes/Bugs
+
+In version 2 of the PCB, the status LEDs are not connected to the microcontroller. This does not affect the device's functionality. In version 3, two of the LEDs were removed and the remaining one was connected to GPIO 15, which is not implemented in the firmware. Another issue with version 2 is that the ST7789 symbol is incorrect, resulting in an incorrect pinout. Fortunately, I was able to remap the pin functionality in the firmware, so the V2 PCB nevertheless works. In version 3, I corrected the symbol and changed the LCD pins. Therefore, the firmware should work with both hardware versions.
